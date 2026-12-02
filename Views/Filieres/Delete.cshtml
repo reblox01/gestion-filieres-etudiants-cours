@@ -1,0 +1,35 @@
+@model DESKTOP_KYCGNOQA.Models.Filiere
+@{
+    ViewData["Title"] = "Supprimer la filière";
+}
+
+<h1 class="h3 mb-3">Supprimer la filière</h1>
+
+<div class="alert alert-warning">
+    Voulez-vous vraiment supprimer la filière <strong>@Model.Nom (@Model.Code)</strong> ?
+    @if (Model.Etudiants.Any())
+    {
+        <span>Impossible : cette filière contient @Model.Etudiants.Count étudiant(s).</span>
+    }
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Code</dt>
+            <dd class="col-sm-9">@Model.Code</dd>
+            <dt class="col-sm-3">Nom</dt>
+            <dd class="col-sm-9">@Model.Nom</dd>
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+    </div>
+</form>

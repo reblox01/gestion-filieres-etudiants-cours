@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="p-4 mb-4 bg-white rounded shadow-sm">
+    <h1 class="h3">Gestion des filières, étudiants et cours</h1>
+    <p class="text-muted mb-0">Application ASP.NET Core MVC avec Entity Framework Core, approche Code First.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Filières</h5>
+                <p class="card-text display-6">@ViewBag.NbFilieres</p>
+                <a asp-controller="Filieres" asp-action="Index" class="btn btn-primary">Voir les filières</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Étudiants</h5>
+                <p class="card-text display-6">@ViewBag.NbEtudiants</p>
+                <a asp-controller="Etudiants" asp-action="Index" class="btn btn-primary">Voir les étudiants</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Cours</h5>
+                <p class="card-text display-6">@ViewBag.NbCours</p>
+                <a asp-controller="Cours" asp-action="Index" class="btn btn-primary">Voir les cours</a>
+            </div>
+        </div>
+    </div>
+</div>

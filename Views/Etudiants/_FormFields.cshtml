@@ -1,0 +1,47 @@
+@model DESKTOP_KYCGNOQA.Models.Etudiant
+
+<div class="mb-3">
+    <label asp-for="Matricule" class="form-label"></label>
+    <input asp-for="Matricule" class="form-control" />
+    <span asp-validation-for="Matricule" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" />
+        <span asp-validation-for="Nom" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Prenom" class="form-label"></label>
+        <input asp-for="Prenom" class="form-control" />
+        <span asp-validation-for="Prenom" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="DateInscription" class="form-label"></label>
+        <input asp-for="DateInscription" type="date" class="form-control" />
+        <span asp-validation-for="DateInscription" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Moyenne" class="form-label"></label>
+        <input asp-for="Moyenne" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Moyenne" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="FiliereId" class="form-label"></label>
+    <select asp-for="FiliereId" class="form-select" asp-items="ViewBag.Filieres">
+        <option value="">-- Choisir une filière --</option>
+    </select>
+    <span asp-validation-for="FiliereId" class="text-danger"></span>
+</div>

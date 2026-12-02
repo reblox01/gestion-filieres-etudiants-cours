@@ -1,0 +1,31 @@
+@model DESKTOP_KYCGNOQA.Models.Etudiant
+@{
+    ViewData["Title"] = "Supprimer l'étudiant";
+}
+
+<h1 class="h3 mb-3">Supprimer l'étudiant</h1>
+
+<div class="alert alert-warning">
+    Voulez-vous vraiment supprimer l'étudiant <strong>@Model.NomComplet (@Model.Matricule)</strong> ?
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Matricule</dt>
+            <dd class="col-sm-9">@Model.Matricule</dd>
+            <dt class="col-sm-3">Nom complet</dt>
+            <dd class="col-sm-9">@Model.NomComplet</dd>
+            <dt class="col-sm-3">Filière</dt>
+            <dd class="col-sm-9">@(Model.Filiere?.Nom ?? "-")</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+    </div>
+</form>

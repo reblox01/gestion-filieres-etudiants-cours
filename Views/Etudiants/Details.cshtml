@@ -1,0 +1,30 @@
+@model DESKTOP_KYCGNOQA.Models.Etudiant
+@{
+    ViewData["Title"] = "Détail de l'étudiant";
+}
+
+<h1 class="h3 mb-3">Détail de l'étudiant</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Matricule</dt>
+            <dd class="col-sm-9">@Model.Matricule</dd>
+            <dt class="col-sm-3">Nom complet</dt>
+            <dd class="col-sm-9">@Model.NomComplet</dd>
+            <dt class="col-sm-3">E-mail</dt>
+            <dd class="col-sm-9">@(Model.Email ?? "-")</dd>
+            <dt class="col-sm-3">Date d'inscription</dt>
+            <dd class="col-sm-9">@Model.DateInscription.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">Moyenne</dt>
+            <dd class="col-sm-9">@Model.Moyenne.ToString("N2") / 20</dd>
+            <dt class="col-sm-3">Filière</dt>
+            <dd class="col-sm-9">@(Model.Filiere?.Nom ?? "-")</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+</div>

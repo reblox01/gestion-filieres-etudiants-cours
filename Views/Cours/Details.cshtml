@@ -1,0 +1,34 @@
+@model DESKTOP_KYCGNOQA.Models.Cours
+@{
+    ViewData["Title"] = "Détail du cours";
+}
+
+<h1 class="h3 mb-3">Détail du cours</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Code</dt>
+            <dd class="col-sm-9">@Model.Code</dd>
+            <dt class="col-sm-3">Intitulé</dt>
+            <dd class="col-sm-9">@Model.Intitule</dd>
+            <dt class="col-sm-3">Date de début</dt>
+            <dd class="col-sm-9">@Model.DateDebut.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">Date de fin</dt>
+            <dd class="col-sm-9">@(Model.DateFin?.ToString("dd/MM/yyyy") ?? "-")</dd>
+            <dt class="col-sm-3">Volume horaire</dt>
+            <dd class="col-sm-9">@Model.VolumeHoraire h</dd>
+            <dt class="col-sm-3">Statut</dt>
+            <dd class="col-sm-9">@Model.Statut</dd>
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+            <dt class="col-sm-3">Filière</dt>
+            <dd class="col-sm-9">@(Model.Filiere?.Nom ?? "-")</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+</div>

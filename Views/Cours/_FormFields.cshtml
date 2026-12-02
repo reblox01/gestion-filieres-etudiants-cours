@@ -1,0 +1,53 @@
+@model DESKTOP_KYCGNOQA.Models.Cours
+
+<div class="mb-3">
+    <label asp-for="Code" class="form-label"></label>
+    <input asp-for="Code" class="form-control" />
+    <span asp-validation-for="Code" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Intitule" class="form-label"></label>
+    <input asp-for="Intitule" class="form-control" />
+    <span asp-validation-for="Intitule" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="DateDebut" class="form-label"></label>
+        <input asp-for="DateDebut" type="date" class="form-control" />
+        <span asp-validation-for="DateDebut" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="DateFin" class="form-label"></label>
+        <input asp-for="DateFin" type="date" class="form-control" />
+        <span asp-validation-for="DateFin" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="VolumeHoraire" class="form-label"></label>
+        <input asp-for="VolumeHoraire" type="number" class="form-control" />
+        <span asp-validation-for="VolumeHoraire" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Statut" class="form-label"></label>
+        <select asp-for="Statut" class="form-select" asp-items="ViewBag.Statuts"></select>
+        <span asp-validation-for="Statut" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="FiliereId" class="form-label"></label>
+    <select asp-for="FiliereId" class="form-select" asp-items="ViewBag.Filieres">
+        <option value="">-- Aucune filière --</option>
+    </select>
+    <span asp-validation-for="FiliereId" class="text-danger"></span>
+</div>

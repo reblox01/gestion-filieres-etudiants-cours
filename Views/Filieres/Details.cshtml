@@ -1,0 +1,40 @@
+@model DESKTOP_KYCGNOQA.Models.Filiere
+@{
+    ViewData["Title"] = "Détail de la filière";
+}
+
+<h1 class="h3 mb-3">Détail de la filière</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Code</dt>
+            <dd class="col-sm-9">@Model.Code</dd>
+            <dt class="col-sm-3">Nom</dt>
+            <dd class="col-sm-9">@Model.Nom</dd>
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+        </dl>
+    </div>
+</div>
+
+<h2 class="h5">Étudiants (@Model.Etudiants.Count)</h2>
+<ul class="list-group mb-4">
+    @foreach (var e in Model.Etudiants)
+    {
+        <li class="list-group-item">@e.NomComplet (@e.Matricule)</li>
+    }
+</ul>
+
+<h2 class="h5">Cours (@Model.Cours.Count)</h2>
+<ul class="list-group mb-4">
+    @foreach (var c in Model.Cours)
+    {
+        <li class="list-group-item">@c.Intitule (@c.Code)</li>
+    }
+</ul>
+
+<div class="d-flex gap-2">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Modifier</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+</div>

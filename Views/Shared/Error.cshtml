@@ -1,0 +1,14 @@
+@model DESKTOP_KYCGNOQA.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Erreur";
+}
+
+<h1 class="text-danger">Une erreur est survenue.</h1>
+<p>Une erreur inattendue s'est produite pendant le traitement de votre demande.</p>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>Identifiant de la demande :</strong> <code>@Model.RequestId</code></p>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">Retour à l'accueil</a>
